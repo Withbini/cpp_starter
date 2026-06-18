@@ -2,22 +2,33 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "C++ build active file",
+            "label": "CMake: configure (debug)",
             "type": "shell",
-            "command": "/usr/bin/g++",
+            "command": "cmake",
             "args": [
-                "-std=c++20",
-                "-Wall",
-                "-Wextra",
-                "-Wpedantic",
-                "-g",
-                "${file}",
-                "-o",
-                "${fileDirname}/${fileBasenameNoExtension}"
+                "--preset",
+                "debug"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: build (debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "--preset",
+                "debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": [
+                "CMake: configure (debug)"
+            ],
             "problemMatcher": [
                 "$gcc"
             ],

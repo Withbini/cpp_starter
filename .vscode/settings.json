@@ -1,7 +1,11 @@
 {
-    "cmake.generator": "Ninja",
-    "cmake.buildDirectory": "${workspaceFolder}/build",
-    "cmake.configureOnOpen": true,
-    "C_Cpp.default.cppStandard": "c++20",
-    "C_Cpp.default.compilerPath": "/usr/bin/g++"
+    "cmake.useCMakePresets": "always",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.path": "/usr/bin/clangd-18",
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}/build/debug",
+        "--background-index",
+        "--header-insertion=never",
+        "--clang-tidy"
+    ]
 }
